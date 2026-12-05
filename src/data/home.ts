@@ -40,10 +40,14 @@ export const cashmereSection = {
   } satisfies CallToAction,
 };
 
-export const pricingSection = {
-  title: 'Memberships That Fit',
-  intro:
-    'No joining fees and no long contracts. Pause or cancel anytime from your account.',
+export const consultingSection = {
+  title: 'Brand Consulting',
+  intro: 'Brand Consulting intro content.',
+};
+
+export const merchcreativeSection = {
+  title: 'Merchandising & Creative',
+  intro: 'Merchandising & Creative intro content.',
 };
 
 export const storiesSection = {

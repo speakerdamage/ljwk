@@ -9,7 +9,7 @@ export const primaryNav: NavigationItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Solar Lottery Vintage', href: '/#solarlottery' },
   { label: 'Cashmere Femur', href: '/#cashmerefemur' },
-  { label: 'Business & Brand Consulting', href: '/#retreats' },
+  { label: 'Business & Brand Consulting', href: '/#consulting' },
   { label: 'Blog', href: '/blog' },
   { label: 'Portfolio', href: '/contact' },
   { label: 'About Me', href: '/about' },

@@ -2,20 +2,20 @@
 import SectionHeading from './SectionHeading.astro';
 import PricingCard from './PricingCard.astro';
 import { plans, pricing } from '../data/pricing';
-import { pricingSection } from '../data/home';
+import { consultingSection } from '../data/home';
 ---
 
 <section
-  class="section bg-amber"
-  id="pricing"
-  aria-labelledby="pricing-title"
+  class="section"
+  id="consulting"
+  aria-labelledby="consulting-title"
   data-pricing
   data-currency={pricing.currency}
   data-monthly-label={pricing.monthlyLabel}
   data-yearly-label={pricing.yearlyLabel}
 >
   <div class="container">
-    <SectionHeading id="pricing-title" title={pricingSection.title} intro={pricingSection.intro}>
+    <SectionHeading id="consulting-title" title={consultingSection.title} intro={consultingSection.intro}>
       <div class="billing" role="group" aria-label="Billing period">
         <button type="button" aria-pressed="true" data-billing="monthly">Monthly</button>
         <button type="button" aria-pressed="false" data-billing="yearly">Yearly <em>{pricing.yearlySavings}</em></button>
