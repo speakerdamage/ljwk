@@ -33,10 +33,9 @@
   --color-mahogany: #3d0c11;
 
   /* Type — the font files are configured in astro.config.mjs (Astro Fonts API). */
-  --font-sans:
-    var(--font-inter-tight), 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-jost), 'Jost', 'Helvetica Neue', Arial, sans-serif;
   --font-serif:
-    var(--font-instrument-serif), 'Instrument Serif', 'Times New Roman',
+    var(--font-playfair-display), 'Playfair Display', 'Times New Roman',
     Georgia, serif;
 
   --fs-display: clamp(3rem, 8.6vw, 8.75rem);

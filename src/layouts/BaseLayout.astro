@@ -19,8 +19,9 @@ type Props = SEOProps;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <Font cssVariable="--font-inter-tight" preload />
-    <Font cssVariable="--font-instrument-serif" preload />
+    <Font cssVariable="--font-playfair-display" preload />
+    <Font cssVariable="--font-jost" preload />
+    
     <meta name="generator" content={Astro.generator} />
     <SEO {...Astro.props} />
     <slot name="head" />

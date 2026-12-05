@@ -25,40 +25,33 @@ export default defineConfig({
     }),
   ],
   fonts: [
+    //ljwk fonts
     {
-      provider: fontProviders.local(),
-      name: 'Inter Tight',
-      cssVariable: '--font-inter-tight',
+      provider: fontProviders.google(),
+      name: "Playfair Display",
+      cssVariable: "--font-playfair-display",
+      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+      options: {
+        variants: [
+          {
+          weight: '400 800',
+          style: 'italic',
+          display: 'swap',
+          },
+        ]
+      },
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Jost",
+      cssVariable: "--font-jost",
       fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
       options: {
         variants: [
           {
-            src: ['./src/assets/fonts/InterTight-Variable.woff2'],
-            weight: '100 900',
-            style: 'normal',
-            display: 'swap',
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Instrument Serif',
-      cssVariable: '--font-instrument-serif',
-      fallbacks: ['Times New Roman', 'Georgia', 'serif'],
-      options: {
-        variants: [
-          {
-            src: ['./src/assets/fonts/InstrumentSerif-Regular.woff2'],
-            weight: 400,
-            style: 'normal',
-            display: 'swap',
-          },
-          {
-            src: ['./src/assets/fonts/InstrumentSerif-Italic.woff2'],
-            weight: 400,
-            style: 'italic',
-            display: 'swap',
+          weight: '400 800',
+          style: 'normal',
+          display: 'swap',
           },
         ],
       },
