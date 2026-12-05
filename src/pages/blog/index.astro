@@ -2,7 +2,6 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
-import Newsletter from '../../components/Newsletter.astro';
 import Icon from '../../components/Icon.astro';
 import { getPosts, postMinutes } from '../../utils/posts';
 import { formatDate } from '../../utils/format';
@@ -77,5 +76,4 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
     </section>
   )}
 
-  <Newsletter flush={false} />
 </PageLayout>

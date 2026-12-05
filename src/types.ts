@@ -13,7 +13,6 @@ export type IconName =
   | 'arrow-left'
   | 'arrow-right'
   | 'arrow-up'
-  | 'focus'
   | 'lotus'
   | 'clock'
   | 'level'
@@ -99,8 +98,6 @@ export interface SiteConfig {
      * Leave empty to run the form in demo mode (validated, never sent).
      */
     contactAction: string;
-    /** Endpoint for the newsletter form. Leave empty for demo mode. */
-    newsletterAction: string;
   };
   seo: {
     /** Title used on the home page. Other pages use `Page title | name`. */
@@ -149,45 +146,18 @@ export interface YogaClass {
   href?: string;
 }
 
-export interface ScheduleItem {
-  time: string;
-  period: 'am' | 'pm';
-  className: string;
-  instructor: string;
-  duration: string;
-  level?: string;
-  bookingUrl?: string;
-}
-
-export interface ScheduleDay {
-  /** Short label for the day button, e.g. "Mon". */
-  short: string;
-  /** Full name used for screen readers and the no-JS fallback. */
-  name: string;
-  classes: ScheduleItem[];
-}
-
-export interface Coach {
-  name: string;
-  role: string;
-  bio?: string;
+export interface SolarLottery {
+  title: string;
+  description: string;
   image: ImageData;
-  socials: SocialLink[];
+  href?: string;
 }
 
-export interface FocusArea {
+export interface CashmereFemur {
   title: string;
   description: string;
-  /** Short name used for the image hotspot, e.g. "Neck". */
-  spot: string;
-  /** Hotspot position over the image, as CSS percentages. */
-  x: string;
-  y: string;
-}
-
-export interface VisitStep {
-  title: string;
-  description: string;
+  image: ImageData;
+  href?: string;
 }
 
 export interface PricingPlan {
@@ -207,23 +177,6 @@ export interface Testimonial {
   name: string;
   role: string;
   image: ImageData;
-}
-
-export interface GalleryImage extends ImageData {
-  caption?: string;
-  href?: string;
-}
-
-export interface Retreat {
-  title: string;
-  description: string;
-  /** ISO date, e.g. `2026-11-14`. */
-  date: string;
-  location: string;
-  image: ImageData;
-  price: string;
-  ctaLabel: string;
-  bookingUrl: string;
 }
 
 export interface FAQ {

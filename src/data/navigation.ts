@@ -7,32 +7,24 @@ import { classes } from './classes';
  */
 export const primaryNav: NavigationItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Solar Lottery Vintage', href: '/#coaches' },
-  { label: 'Cashmere Femur', href: '/#pricing' },
+  { label: 'Solar Lottery Vintage', href: '/#solarlottery' },
+  { label: 'Cashmere Femur', href: '/#cashmerefemur' },
   { label: 'Business & Brand Consulting', href: '/#retreats' },
-  { label: 'Aesthetic Services', href: '/blog' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Portfolio', href: '/contact' },
-  { label: 'About Me', href: '/contact' },
+  { label: 'About Me', href: '/about' },
 ];
 
 /** Buttons on the right side of the header. Remove an entry to hide it. */
-export const headerActions = {
-  /*schedule: {
-    label: 'Schedule',
-    ariaLabel: 'View class schedule',
-    href: '/#schedule',
-  },
-  memberships: { ariaLabel: 'Memberships and class passes', href: '/#pricing' },
-  */
-};
+export const headerActions = {};
 
 export const footerColumns: FooterColumn[] = [
   {
     title: 'Col 1 Title',
     links: [
-      { label: 'About', href: '/#approach' },
-      { label: 'Coaches', href: '/#coaches' },
-      { label: 'Pricing', href: '/#pricing' },
+      { label: 'About', href: '/about' },
+      { label: 'Solar Lottery Vintage', href: '/#solarlottery' },
+      { label: 'Cashmere Femur', href: '/#cashmerefemur' },
       { label: 'Blog', href: '/blog' },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Contact', href: '/contact' },

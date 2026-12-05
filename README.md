@@ -48,32 +48,6 @@ Serves the production build locally.
 npm run check
 ```
 
-## Project structure
-
-```text
-├── astro.config.mjs        Site URL, base path, sitemap, fonts
-├── public/
-│   ├── favicon.svg         Flower monogram favicon
-│   ├── og-default.jpg      Default social sharing image (1200×630)
-│   └── images/             All photography (WebP)
-├── docs/featured.jpg       Featured image for README and the Astro catalog (not used by the site)
-└── src/
-    ├── assets/fonts/       Inter Tight + Instrument Serif (WOFF2, OFL)
-    ├── components/         Section and UI components
-    │   └── icons/IconSprite.astro
-    ├── config/site.ts      Studio name, contact, hours, socials, forms, SEO
-    ├── content/blog/       Blog posts (Markdown)
-    ├── content.config.ts   Blog collection schema
-    ├── data/               Home-page content: classes, schedule, coaches, …
-    ├── layouts/            BaseLayout, PageLayout, BlogPostLayout
-    ├── pages/              /, /contact, /blog, /blog/[slug], 404, rss.xml, robots.txt
-    ├── styles/             tokens.css, global.css, components.css, pages.css
-    ├── utils/              URL, date, post and structured-data helpers
-    └── types.ts            Types for all config and data
-```
-
-Only these routes exist: `/`, `/contact`, `/blog`, `/blog/[slug]` and the 404 page. All other nav items are sections of the home page, linked with `/#classes`, `/#schedule` and so on, so they work from every page.
-
 ## Customization
 
 **Colors.** Edit the custom properties in `src/styles/tokens.css` (`--color-ink`, `--color-stone`, `--color-muted`, `--color-line`, `--color-mist`, `--color-sand`, `--color-white`, `--glass`, `--glass-strong`). `--color-muted` is slightly darker than in the original HTML design (`#72706A` instead of `#A3A09A`) so small text meets WCAG AA contrast.
@@ -81,12 +55,6 @@ Only these routes exist: `/`, `/contact`, `/blog`, `/blog/[slug]` and the 404 pa
 **Typography.** Fonts are declared in `astro.config.mjs` (`fonts`) and used through `--font-sans` / `--font-serif` in `tokens.css`. To switch typefaces, drop new WOFF2 files into `src/assets/fonts/`, update the `fonts` entries, and keep the CSS variable names.
 
 **Hero.** `hero` in `src/data/home.ts`: the headline words (`serif: true` renders a word in italic serif), description, button, image and the member-count badge (remove `proof` to hide it).
-
-**Approach pillars.** `approach.pillars` in `src/data/home.ts` is split in two: the first half is listed left of the image, the rest on the right (they stack on smaller screens).
-
-**Focus hotspots.** Each focus area has `x` / `y` percentages that position its hotspot over the image. Adjust them if you change the photo.
-
-**Schedule.** One entry per day; each class needs `time`, `period`, `className`, `instructor`, `duration` and can take an optional `level` and `bookingUrl`. "Reserve" falls back to `site.bookingUrl`.
 
 **Pricing.** Each plan has `monthlyPrice` and `yearlyPrice`; set `featured: true` for the dark card. Currency and labels are in `pricing`. CTAs default to `/contact`; point `ctaUrl` at your booking or checkout page. No payment system is included.
 
@@ -121,14 +89,13 @@ Posts are sorted newest first. The latest post is featured on `/blog`, the newes
 
 ## Contact form
 
-The contact form (`src/components/ContactForm.astro`) and the newsletter form are plain HTML forms. **Out of the box they run in demo mode:** input is validated in the browser and a notice explains that nothing was sent. No data leaves the page and no API keys are included.
+The contact form (`src/components/ContactForm.astro`) is a plain HTML forms. **Out of the box they run in demo mode:** input is validated in the browser and a notice explains that nothing was sent. No data leaves the page and no API keys are included.
 
 To connect a provider, set the endpoint in `src/config/site.ts`:
 
 ```ts
 forms: {
   contactAction: 'https://formspree.io/f/your-form-id',
-  newsletterAction: '',
 },
 ```
 
@@ -138,8 +105,6 @@ When an endpoint is set the form submits with `method="post"` and these field na
 - **Web3Forms** — use `https://api.web3forms.com/submit` as `contactAction` and add `<input type="hidden" name="access_key" value="YOUR_PUBLIC_KEY">` inside the form. Web3Forms access keys are designed to be public.
 - **Netlify Forms** — add `name="contact"` and `data-netlify="true"` to the `<form>` element, add `<input type="hidden" name="form-name" value="contact">`, and set `contactAction` to a thank-you path such as `/contact/`. Optionally add `netlify-honeypot="_gotcha"`.
 - **Your own API** — point `contactAction` at an endpoint that accepts `application/x-www-form-urlencoded` POST requests.
-
-The newsletter form works the same way with `newsletterAction` (it sends one field, `email`) — use the form-action URL from your email provider.
 
 ## Deployment
 

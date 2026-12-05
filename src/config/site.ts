@@ -48,7 +48,6 @@ export const site: SiteConfig = {
   forms: {
     // e.g. 'https://formspree.io/f/your-form-id' — see README › Contact form.
     contactAction: '',
-    newsletterAction: '',
   },
 
   seo: {

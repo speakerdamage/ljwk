@@ -1,0 +1,18 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import ClassCard from './ClassCard.astro';
+import { solar } from '../data/solarlottery';
+import { solarSection } from '../data/home';
+---
+
+<section class="section" id="solarlottery" aria-labelledby="classes-title">
+  <div class="container">
+    <SectionHeading id="classes-title" title={solarSection.title} intro={solarSection.intro}>
+      {solarSection.cta && <Button href={solarSection.cta.href} variant="line">{solarSection.cta.label}</Button>}
+    </SectionHeading>
+    <div class="classes__grid">
+      {solar.map((item) => <ClassCard item={item} />)}
+    </div>
+  </div>
+</section>
