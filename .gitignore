@@ -13,6 +13,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.example
 .env.production
 
 # macOS / editors
@@ -20,3 +21,5 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+
