@@ -1,0 +1,56 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { phoneText } from '../utils/format';
+import { breadcrumbSchema, businessSchema } from '../utils/schema';
+
+const { contact } = site;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+---
+
+<PageLayout
+  seo={{
+    title: 'Contact',
+    description: `Get in touch with ${site.name}: book a free class, ask about memberships or plan a private session.`,
+    image: '/images/arrangement.jpg',
+    imageAlt: 'A group meditating on blankets on the beach at dusk',
+    schema: [businessSchema(Astro.site), breadcrumbSchema(crumbs, Astro.site)],
+  }}
+  hero={{
+    image: { src: '/images/arrangement.webp', alt: 'An arrangement of flowers, pottery, and vintage jewelry on a table.' },
+    title: 'Say Hello',
+    words: [{ text: 'Say' }, { text: 'Hello', serif: true }],
+    //lead: 'Questions about classes, memberships or private sessions? Send a note or drop by the studio — we reply within one working day.',
+    breadcrumbs: crumbs,
+    imagePosition: 'center 60%',
+  }}
+>
+  <section class="section" aria-labelledby="contact-details-title">
+    <div class="container contact-page">
+      <div>
+        <h2 id="contact-details-title">Contact Lindsay</h2>
+        <p class="contact-page__intro">Need help with anything? I'd love to hear from you!</p>
+        <img class="rounded" src="/images/lindsay1.jpg" alt="Lindsay Kress">
+        <ul class="contact-list">
+          <li>
+            <span class="contact-list__icon"><Icon name="mail" size={16} /></span>
+            <div><span class="contact-list__label">Email</span><a class="contact-list__value" href={`mailto:${contact.email}`}>{contact.email}</a></div>
+          </li>
+          <li>
+            <span class="contact-list__icon"><Icon name="phone" size={16} /></span>
+            <div><span class="contact-list__label">Phone</span><a class="contact-list__value" href={`tel:${contact.phoneHref}`}>{phoneText(contact.phone)}</a></div>
+          </li>
+        </ul>
+      </div>
+
+      <ContactForm />
+    </div>
+  </section>
+
+</PageLayout>
